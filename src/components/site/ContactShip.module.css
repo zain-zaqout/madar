@@ -1,0 +1,31 @@
+.viewport {
+  overflow: hidden;
+}
+
+.image {
+  transform: scale(1.02);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .image {
+    animation: sail 7s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+
+  .viewport:hover .image {
+    animation-play-state: running;
+  }
+}
+
+@keyframes sail {
+  0% { transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg); }
+  55% { transform: scale(1.04) translate3d(-0.4%, 0.8%, 0) rotate(-0.25deg); }
+  100% { transform: scale(1.05) translate3d(0.3%, 1.8%, 0) rotate(0.25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transform: none;
+    transition: none;
+  }
+}

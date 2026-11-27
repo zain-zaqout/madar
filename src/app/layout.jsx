@@ -1,79 +1,43 @@
-import localFont from "next/font/local";
+import { cairo, geist } from "./fonts";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { AuthContext } from "@/contexts/AuthContext";
-import NavBar from "@/components/NavBar";
-import { MenuContext } from "@/contexts/MenuContext";
-import Footer from "@/components/Footer";
-import AuthWrapper from "@/components/AuthWrapper";
-import FooterBottom from "@/components/FooterBottom";
 import { ChangeData } from "@/contexts/UserContext";
-import { CostCalculationContext } from "@/contexts/AddShipmentContext";
 import { ShipmentsContext } from "@/contexts/ShipmentsContext";
-import { SupportChatContext } from "@/contexts/SupportChatContext";
-import { Toaster } from "sonner";
 
-const cairo = localFont({
-  src: "../../public/assets/fonts/cairo/Cairo-VariableFont_slnt,wght.ttf",
-  variable: "--font-cairo",
-  weight: "100 900",
-  display: "swap",
-});
-
-const geist = localFont({
-  src: "../../public/assets/fonts/geist/Geist-VariableFont_wght.ttf",
-  variable: "--font-geist",
-  weight: "100 900",
-  display: "swap",
-});
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://madar-express.vercel.app";
+const DESC = "مدار منصة رقمية لإدارة الشحن الدولي والمحلي: احسب التكلفة فوراً، أنشئ شحنتك، وتابع حالتها من مكان واحد، مع خدمات الشحن الجوي والبحري والبري والتخليص الجمركي.";
 
 export const metadata = {
-  title: "Madar | مدار",
-  description: "مدار هي منصة رقمية متكاملة لإدارة عمليات الشحن الدولي والمحلي، التخليص الجمركي، وتقديم الدعم الفني الذكي المباشر بحلول لوجستية مرنة وسريعة.",
+  metadataBase: new URL(SITE),
+  title: { default: "مدار | منصة الشحن والخدمات اللوجستية", template: "%s | مدار" },
+  description: DESC,
+  applicationName: "مدار",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ar_SA",
+    siteName: "مدار",
+    title: "مدار | منصة الشحن والخدمات اللوجستية",
+    description: DESC,
+    url: "/",
+    images: [{ url: "/img/port.webp", width: 1800, height: 1200, alt: "ميناء حاويات" }],
+  },
+  twitter: { card: "summary_large_image", title: "مدار | منصة الشحن والخدمات اللوجستية", description: DESC, images: ["/img/port.webp"] },
 };
 
-export default function RootLayout({
-  children,
-}) {
-  return (
-    <html
-      lang="ar"
-      dir="rtl"
-      className={`${geist.variable} ${cairo.variable} h-full antialiased selection:bg-orange-500/90 selection:text-white`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        <AuthContext>
-          <AuthWrapper>
+export const viewport = { themeColor: "#0f1b33", width: "device-width", initialScale: 1 };
 
-            <MenuContext>
-              <ChangeData>
-                <ShipmentsContext>
-                  <CostCalculationContext>
-                    <SupportChatContext>
-                      <div className="flex flex-col min-h-screen">
-                        <NavBar />
-                        <div className="flex flex-1">
-                          <main className="flex-1 w-full">
-                            <Toaster
-                              expand={false}
-                              richColors
-                              closeButton={true}
-                              duration={4000}
-                              dir="rtl"
-                              position="top-center"
-                            />
-                            {children}
-                          </main>
-                        </div>
-                      </div>
-                      <Footer />
-                      <FooterBottom />
-                    </SupportChatContext>
-                  </CostCalculationContext>
-                </ShipmentsContext>
-              </ChangeData>
-            </MenuContext>
-          </AuthWrapper>
+export default function RootLayout({ children }) {
+  return (
+    <html lang="ar" dir="rtl" className="h-full" data-scroll-behavior="smooth">
+      <body className={`${cairo.variable} ${geist.variable} min-h-full antialiased`}>
+        <AuthContext>
+          <ChangeData>
+            <ShipmentsContext>{children}</ShipmentsContext>
+          </ChangeData>
         </AuthContext>
+        <Toaster richColors closeButton dir="rtl" position="top-center" duration={4500} toastOptions={{ style: { fontFamily: "var(--font-sans)" } }} />
       </body>
     </html>
   );
